@@ -1,0 +1,883 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification.success {
+  border-left: 4px solid #10b981;
+}
+
+.notification.error {
+  border-left: 4px solid #ef4444;
+}
+
+.loading {
+  text-align: center;
+  color: white;
+  font-size: 1.5rem;
+  padding: 50px;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 350px 1fr 400px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Left Panel */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.portfolio, .game-simulator {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio h2, .game-simulator h2 {
+  margin-bottom: 15px;
+  color: #667eea;
+}
+
+.portfolio-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.summary-item.highlight {
+  background: #667eea;
+  color: white;
+  font-weight: bold;
+}
+
+.summary-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.summary-value {
+  font-weight: 600;
+}
+
+.summary-value.cash {
+  color: #10b981;
+}
+
+.summary-value.positive {
+  color: #10b981;
+}
+
+.summary-value.negative {
+  color: #ef4444;
+}
+
+.holdings-list {
+  margin-top: 20px;
+}
+
+.holdings-list h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.holding-item {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.holding-item:last-child {
+  border-bottom: none;
+}
+
+.holding-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.holding-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.holding-value {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.holding-prices {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+.holding-prices .fair-value {
+  color: #666;
+}
+
+.holding-prices .bid {
+  color: #10b981;
+}
+
+.holding-prices .ask {
+  color: #ef4444;
+}
+
+.open-orders-list {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #e5e7eb;
+}
+
+.open-orders-list h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.order-item {
+  padding: 10px;
+  border-left: 3px solid #667eea;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.order-item.buy {
+  border-left-color: #10b981;
+}
+
+.order-item.sell {
+  border-left-color: #ef4444;
+}
+
+.order-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.order-side {
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.order-item.buy .order-side {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.order-item.sell .order-side {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.order-team {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.order-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.order-details .filled {
+  color: #10b981;
+  font-size: 0.75rem;
+}
+
+/* Game Simulator */
+.random-game-btn {
+  width: 100%;
+  padding: 12px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.random-game-btn:hover {
+  background: #059669;
+}
+
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.specific-game-form h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.team-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.team-selectors select {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.vs {
+  text-align: center;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.simulate-btn {
+  width: 100%;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.simulate-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.simulate-btn:not(:disabled):hover {
+  background: #5568d3;
+}
+
+.simulator-info {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fef3c7;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #92400e;
+}
+
+/* Center Panel - Teams List */
+.teams-list {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.teams-list h2 {
+  margin-bottom: 20px;
+  color: #667eea;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.team-card {
+  padding: 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.team-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.team-card.selected {
+  border-color: #667eea;
+  background: #f3f4ff;
+}
+
+.team-card.owned {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.team-rank {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.team-name {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.owned-badge {
+  background: #10b981;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.team-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.team-price {
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.price-value-small {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #888;
+}
+
+.price-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.spread-info {
+  font-size: 0.7rem;
+  color: #666;
+  text-align: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.no-liquidity {
+  font-size: 0.75rem;
+  color: #ef4444;
+  text-align: center;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.elo-rating {
+  font-size: 0.8rem;
+  color: #667eea;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 600;
+  background: #f3f4ff;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.holding-value {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #10b981;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Right Panel */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.placeholder {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  color: #9ca3af;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Trade Panel */
+.trade-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.trade-header h2 {
+  color: #667eea;
+  font-size: 1.3rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #ef4444;
+}
+
+.team-info {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .price {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.trade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.action-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: #667eea;
+}
+
+.action-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.input-hint {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.trade-preview {
+  background: #f3f4ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.trade-preview h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #667eea;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+
+.preview-row .total {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.preview-row .warning {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.warning-text {
+  margin-top: 10px;
+  padding: 8px;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.error-message {
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  padding: 14px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.submit-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.trade-info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fef3c7;
+  border-radius: 8px;
+}
+
+.trade-info h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #92400e;
+}
+
+.trade-info ul {
+  list-style: none;
+  font-size: 0.85rem;
+  color: #92400e;
+}
+
+.trade-info li {
+  padding: 4px 0;
+  padding-left: 15px;
+  position: relative;
+}
+
+.trade-info li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+/* Recent Activity */
+.recent-activity {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.activity-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tab {
+  padding: 10px;
+  background: #f9fafb;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #e5e7eb;
+}
+
+.tab.active {
+  background: #667eea;
+  color: white;
+}
+
+.transactions-list, .games-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+}
+
+.activity-item {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s;
+}
+
+.activity-item:hover {
+  background: #f9fafb;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item.buy {
+  border-left: 3px solid #10b981;
+}
+
+.activity-item.sell {
+  border-left: 3px solid #ef4444;
+}
+
+.activity-main {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.activity-type {
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.activity-item.buy .activity-type {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.activity-item.sell .activity-type {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.activity-team {
+  font-weight: 600;
+}
+
+.activity-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.activity-time {
+  color: #9ca3af;
+}
+
+.game-result {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.winner {
+  font-weight: 700;
+  color: #10b981;
+}
+
+.vs {
+  color: #9ca3af;
+  margin: 0 5px;
+}
+
+.loser {
+  color: #9ca3af;
+}
+
+@media (max-width: 1400px) {
+  .main-content {
+    grid-template-columns: 300px 1fr 350px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .teams-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
